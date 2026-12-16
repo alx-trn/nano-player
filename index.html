@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https: data:; connect-src 'self' https://api.spotify.com https://accounts.spotify.com https://lrclib.net; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Nano Player</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nano">
+  <meta name="theme-color" content="#1c1e23">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="iphone.css">
+</head>
+<body>
+  <div id="stage">
+  <div class="ipod" id="ipod" data-color="argent">
+    <div class="side side-l"></div><div class="side side-r"></div>
+    <div class="hold" id="hold" title="Verrouiller (hold)"><span></span></div>
+
+    <div class="glass">
+      <div class="lcd" id="lcd">
+        <div class="statusbar">
+          <span class="sb-left" id="sbPlay"></span>
+          <span class="sb-title" id="sbTitle">Nano</span>
+          <span class="sb-right"><span id="sbLock" class="lock hidden"></span><span id="sbBattery" class="battery"><i></i></span></span>
+        </div>
+        <div class="views" id="views"></div>
+        <div class="toast hidden" id="toast"></div>
+      </div>
+      <div class="glare"></div>
+    </div>
+
+    <div class="wheel" id="wheel">
+      <div class="ring"></div>
+      <div class="label l-menu">MENU</div>
+      <div class="label l-next"><svg viewBox="0 0 24 12"><path d="M1 1l8 5-8 5zM10 1l8 5-8 5zM19 1h3v10h-3z"/></svg></div>
+      <div class="label l-prev"><svg viewBox="0 0 24 12"><path d="M23 1l-8 5 8 5zM14 1l-8 5 8 5zM5 1H2v10h3z"/></svg></div>
+      <div class="label l-play"><svg viewBox="0 0 24 12"><path d="M2 1l8 5-8 5zM14 1h3v10h-3zM19 1h3v10h-3z"/></svg></div>
+      <div class="press" id="press"></div>
+      <div class="center" id="center"></div>
+    </div>
+
+    <div class="jack"></div>
+    <div class="dock"></div>
+  </div>
+  </div>
+  <!-- La barre du mode mini n'existe pas sur iPhone, mais app.js en a besoin. -->
+  <div class="minibar" id="minibar" data-color="argent" hidden>
+    <div class="mb-art" id="mbArt"></div>
+    <div class="mb-info"><div class="mb-title" id="mbTitle"><span></span></div><div class="mb-artist" id="mbArtist"></div><div class="mb-prog"><i id="mbProg"></i></div></div>
+    <div class="mb-btns"><button id="mbPrev"></button><button id="mbPlay"></button><button id="mbNext"></button></div>
+    <div class="mb-side"><button id="mbLike"></button><button id="mbExpand"></button></div>
+  </div>
+  <script src="nano-web.js"></script>
+  <script src="app.js"></script>
+  <script src="touch.js"></script>
+</body>
+</html>
